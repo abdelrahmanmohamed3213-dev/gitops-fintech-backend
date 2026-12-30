@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name:  fintech-deployment
+  name: fintech-deployment
   namespace: investing
   labels:
     name: fintech
@@ -9,7 +9,7 @@ spec:
   replicas: 3
   selector:
     matchLabels:
-       app: fintech
+      app: fintech
   strategy:
     rollingUpdate:
       maxSurge: 1
@@ -21,16 +21,22 @@ spec:
         app: fintech
     spec:
       containers:
-      - image:  kennethreitz/httpbin:latest
-        name:  backend
-        imagePullPolicy: Always
-        resources:
-          requests:
-            cpu: "20m"
-            memory: "55M"  
-          limits:
-            cpu: "100m"
-            memory: "100M"  
-        ports:
-        - containerPort:  80
+        - image: kennethreitz/httpbin:latest
+          name: backend
+          imagePullPolicy: Always
+          env:
+            - name: TITLE_APP
+              valueFrom:
+                configMapKeyRef:
+                  name: fintech-configmap
+                  key: title
+          resources:
+            requests:
+              cpu: "20m"
+              memory: "55M"
+            limits:
+              cpu: "100m"
+              memory: "100M"
+          ports:
+            - containerPort: 80
       restartPolicy: Always
