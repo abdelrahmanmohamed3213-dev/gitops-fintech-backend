@@ -23,6 +23,7 @@ spec:
       containers:
       - image:  kennethreitz/httpbin:latest
         name:  backend
+        imagePullPolicy: Always
         resources:
           requests:
             cpu: "20m"
@@ -33,4 +34,3 @@ spec:
         ports:
         - containerPort:  80
       restartPolicy: Always
-      imagePullPolicy: Always
