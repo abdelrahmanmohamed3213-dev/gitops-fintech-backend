@@ -2,6 +2,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name:  fintech-service
+  namespace: investing
 spec:
   selector:
     app:  fintech
