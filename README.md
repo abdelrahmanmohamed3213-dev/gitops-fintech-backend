@@ -44,7 +44,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/abdelrahmanmohamed3213-dev/gitops-fintech-backend.git
-    targetRevision: HEAD
+    targetRevision: main
     path: .
   destination:
     server: https://kubernetes.default.svc
@@ -105,3 +105,5 @@ curl http://localhost:8080
 ```
 
 ## Deployment Screenshots
+
+![Argo CD application details showing a healthy, synced deployment and its Kubernetes resources](image/fintech-app-ApplicationDetailsTree-ArgoCD.png)
