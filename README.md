@@ -1,5 +1,8 @@
 # Fintech Backend GitOps
 
+![Argo CD application details showing a healthy, synced deployment and its Kubernetes resources](image/fintech-app-ApplicationDetailsTree-ArgoCD.png)
+
+
 A Kubernetes and Argo CD GitOps configuration for deploying a three-replica
 fintech backend demo into the `investing` namespace.
 
@@ -103,7 +106,3 @@ Then open `http://localhost:8080` in a browser or run:
 ```bash
 curl http://localhost:8080
 ```
-
-## Deployment Screenshots
-
-![Argo CD application details showing a healthy, synced deployment and its Kubernetes resources](image/fintech-app-ApplicationDetailsTree-ArgoCD.png)
