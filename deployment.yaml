@@ -4,7 +4,7 @@ metadata:
   name:  fintech-deployment
   namespace: investing
   labels:
-    name:  fintech
+    name: fintech
 spec:
   replicas: 3
   selector:
@@ -26,7 +26,10 @@ spec:
         resources:
           requests:
             cpu: "20m"
-            memory: "55M"    
+            memory: "55M"  
+          limits:
+            cpu: "100m"
+            memory: "100M"  
         ports:
         - containerPort:  80
       restartPolicy: Always
